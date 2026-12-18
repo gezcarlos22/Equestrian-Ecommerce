@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+:root {
+  --background: #E7E7E3;
+}
+
+
+@theme {
+    --color-background: #E7E7E3;
+  --color-blue: #4A69E2;
+  --color-green: #34C759;
+  --color-red: #FF383C;
+  --color-black: #232321;
+  --color-gray: #C7C7CC;
+  --color-white: #FFFFFF;
+  --color-yellow: #FFA52F;
+
+  --font-rubik: 'Rubik', sans-serif;
+  --font-open-sans: 'Open Sans', sans-serif;
+
+  --font-weight-extrabold: 750;
+
+}
