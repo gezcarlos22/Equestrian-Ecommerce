@@ -23,17 +23,8 @@ export default function AdminReviews() {
 
   return (
     <div className="flex flex-col gap-6 max-w-7xl mx-auto">
-      {/* Header & Filter */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-black font-rubik text-[#232321]">
-            Reviews
-          </h1>
-          <p className="text-xs font-open-sans text-neutral-600 mt-0.5">
-            Home &gt; Reviews
-          </p>
-        </div>
-
+      {/* Filter Bar */}
+      <div className="flex items-center justify-end">
         <div className="flex flex-wrap gap-2 bg-white p-1.5 rounded-2xl border border-neutral-200/80 shadow-xs">
           {(["all", "approved", "pending", "hidden"] as const).map((tab) => (
             <button

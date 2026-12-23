@@ -4,6 +4,12 @@
   --background: #E7E7E3;
 }
 
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 
 @theme {
     --color-background: #E7E7E3;

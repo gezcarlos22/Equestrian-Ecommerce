@@ -1,7 +1,7 @@
 import { Heart, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useCart } from "../../context/CartContext";
+import { useFavorites } from "../../context/FavoritesContext";
 
 interface DeleteModalProps {
   isOpen: boolean;
@@ -76,7 +76,7 @@ const ProductCart = ({
   onDelete,
 }: ProductCartProps) => {
   const navigate = useNavigate();
-  const { isFavorite, toggleFavorite } = useCart();
+  const { isFavorite, toggleFavorite } = useFavorites();
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false);
 
   const favorited = isFavorite(productId);

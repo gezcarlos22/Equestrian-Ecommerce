@@ -1,16 +1,13 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useAdminHeader } from "../../context/AdminHeaderContext";
 import {
   ArrowDown,
   ArrowUp,
-  BarChart3,
   CheckCircle2,
   Eye,
   EyeOff,
-  Image,
-  Mail,
   Plus,
   Send,
-  Tag,
   Trash2,
   TrendingUp,
 } from "lucide-react";
@@ -203,51 +200,17 @@ export default function AdminCampaign() {
     window.setTimeout(() => setCouponSuccess(""), 3000);
   };
 
-  const tabs: { id: CampaignTab; label: string; icon: React.ReactNode }[] = [
-    { id: "analytics", label: "Analytics", icon: <BarChart3 size={15} /> },
-    { id: "emails", label: "Customer Mails", icon: <Mail size={15} /> },
-    { id: "banners", label: "Banners", icon: <Image size={15} /> },
-    { id: "coupons", label: "Coupons", icon: <Tag size={15} /> },
-  ];
-
   const inputClass =
     "w-full px-4 py-2.5 border border-neutral-300 rounded-xl text-sm font-open-sans text-[#232321] bg-white focus:outline-none focus:border-black";
 
+  const { setTabHandler } = useAdminHeader();
+
+  useEffect(() => {
+    setTabHandler(activeTab, (tabId) => setActiveTab(tabId as typeof activeTab));
+  }, [activeTab, setTabHandler]);
+
   return (
     <div className="flex flex-col gap-6 max-w-7xl mx-auto">
-      {/* Header & Tabs */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-black font-rubik text-[#232321]">
-            Campaign
-          </h1>
-          <p className="text-xs font-open-sans text-neutral-600 mt-0.5">
-            Home &gt; Campaign
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2 bg-white p-1.5 rounded-2xl border border-neutral-200/80 shadow-xs">
-          {tabs.map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl font-rubik font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer ${
-                  isActive
-                    ? "bg-[#4A69E2] text-white shadow-xs"
-                    : "text-[#232321] hover:bg-neutral-100"
-                }`}
-              >
-                {tab.icon}
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
       {/* TAB 1: ANALYTICS */}
       {activeTab === "analytics" && (
         <div className="flex flex-col gap-6">

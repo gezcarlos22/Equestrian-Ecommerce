@@ -6,6 +6,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import AdminLayout from './components/admin-components/AdminLayout';
 import { CartProvider }       from './context/CartContext';
 import { AuthProvider }       from './context/AuthContext';
+import { FavoritesProvider }  from './context/FavoritesContext';
 import { ProductsProvider }   from './context/ProductsContext';
 import { OrdersProvider }     from './context/OrdersContext';
 import { SiteConfigProvider } from './context/SiteConfigContext';
@@ -15,6 +16,7 @@ const HomePage      = lazy(() => import('./pages/Home'));
 const ShopPage      = lazy(() => import('./pages/Shop'));
 const ProductPage   = lazy(() => import('./pages/Product'));
 const CartPage      = lazy(() => import('./pages/Cart'));
+const FavoritesPage = lazy(() => import('./pages/Favorites'));
 const CheckoutPage  = lazy(() => import('./pages/Checkout'));
 const AboutPage     = lazy(() => import('./pages/About'));
 const LoginPage     = lazy(() => import('./pages/Login'));
@@ -106,6 +108,7 @@ function AppLayout() {
             <Route path="/product"        element={<ProductPage />} />
             <Route path="/product/:productId" element={<ProductPage />} />
             <Route path="/cart"           element={<CartPage />} />
+            <Route path="/favoritos"      element={<FavoritesPage />} />
             <Route path="/about"          element={<AboutPage />} />
             <Route
               path="/checkout"
@@ -142,15 +145,17 @@ function AppLayout() {
 export default function App() {
   return (
     <AuthProvider>
-      <SiteConfigProvider>
-        <ProductsProvider>
-          <OrdersProvider>
-            <CartProvider>
-              <AppLayout />
-            </CartProvider>
-          </OrdersProvider>
-        </ProductsProvider>
-      </SiteConfigProvider>
+      <FavoritesProvider>
+        <SiteConfigProvider>
+          <ProductsProvider>
+            <OrdersProvider>
+              <CartProvider>
+                <AppLayout />
+              </CartProvider>
+            </OrdersProvider>
+          </ProductsProvider>
+        </SiteConfigProvider>
+      </FavoritesProvider>
     </AuthProvider>
   );
 }

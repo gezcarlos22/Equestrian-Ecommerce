@@ -16,7 +16,7 @@ const ProductGallery = ({
   const galleryImages = images.length > 0 ? images : defaultImages;
 
   return (
-    <div className="w-full lg:w-2/3">
+    <div className="w-full">
       <div className="rounded-3xl shadow-sm">
         <div className="w-full aspect-square rounded-3xl bg-gradient-to-b from-background to-gray-300 flex items-center justify-center overflow-hidden relative">
           <img

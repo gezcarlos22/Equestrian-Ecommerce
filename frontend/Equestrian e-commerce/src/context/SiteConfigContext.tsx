@@ -204,7 +204,7 @@ const INITIAL_SETTINGS: SiteSettings = {
       buttonColor: "bg-[#4A69E2] hover:bg-[#3b59d4]",
     },
   ],
-  aboutValuesImage: "/categ4.jpg",
+  aboutValuesImage: "/categ1.jpg",
   aboutValues: [
     {
       id: 1,
@@ -220,7 +220,7 @@ const INITIAL_SETTINGS: SiteSettings = {
     },
   ],
   servicesTitle: "SERVICES",
-  servicesImage: "/categ4.jpg",
+  servicesImage: "/categ2.jpg",
   services: [
     {
       id: 1,

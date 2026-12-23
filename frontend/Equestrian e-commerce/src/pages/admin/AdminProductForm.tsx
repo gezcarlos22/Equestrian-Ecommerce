@@ -212,16 +212,6 @@ function AdminProductFormContent({
 
   return (
     <div className="flex flex-col gap-6 max-w-7xl mx-auto">
-      {/* Header */}
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-black font-rubik text-[#232321]">
-          Product Details
-        </h1>
-        <p className="text-xs font-open-sans text-neutral-600 mt-0.5">
-          Home &gt; All Products &gt; {isEditMode ? "Product Details" : "Add New Product"}
-        </p>
-      </div>
-
       {/* Main White Card */}
       <form
         onSubmit={handleSubmit}

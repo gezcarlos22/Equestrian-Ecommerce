@@ -40,16 +40,6 @@ export default function AdminPayments() {
 
   return (
     <div className="flex flex-col gap-6 max-w-7xl mx-auto">
-      {/* Header */}
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-black font-rubik text-[#232321]">
-          Payments &amp; Transactions
-        </h1>
-        <p className="text-xs font-open-sans text-neutral-600 mt-0.5">
-          Home &gt; Payment
-        </p>
-      </div>
-
       {/* KPI Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div className="bg-white rounded-2xl p-5 shadow-xs border border-neutral-200/60">

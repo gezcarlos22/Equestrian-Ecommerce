@@ -8,6 +8,7 @@ import productRoutes  from './routes/productRoutes.js';
 import orderRoutes    from './routes/orderRoutes.js';
 import campaignRoutes from './routes/campaignRoutes.js';
 import siteRoutes     from './routes/siteRoutes.js';
+import favoriteRoutes from './routes/favoriteRoutes.js';
 
 const app = express();
 
@@ -42,6 +43,7 @@ app.use('/api/auth',      authRoutes);
 app.use('/api/products',  productRoutes);
 app.use('/api/orders',    orderRoutes);
 app.use('/api/campaigns', campaignRoutes);
+app.use('/api/favoritos', favoriteRoutes);
 app.use('/api',           siteRoutes);   // /api/reviews, /api/config, /api/payment-methods
 
 // ── 404 handler ───────────────────────────────────────────────

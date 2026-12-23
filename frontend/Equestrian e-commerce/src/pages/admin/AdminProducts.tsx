@@ -35,27 +35,19 @@ export default function AdminProducts() {
 
   return (
     <div className="flex flex-col gap-6 max-w-7xl mx-auto">
-      {/* Header */}
+      {/* Action Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-black font-rubik text-[#232321]">
-            All Products
-          </h1>
-          <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-            <p className="text-xs font-open-sans text-neutral-600">
-              Home &gt; All Products{activeCategory ? ` > ${activeCategory}` : ""}
-            </p>
-            {activeCategory && (
-              <button
-                type="button"
-                onClick={handleClearCategory}
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#4A69E2]/15 text-[#4A69E2] text-[11px] font-rubik font-bold cursor-pointer"
-              >
-                <span>{activeCategory}</span>
-                <X size={12} />
-              </button>
-            )}
-          </div>
+        <div className="flex items-center gap-2 flex-wrap">
+          {activeCategory && (
+            <button
+              type="button"
+              onClick={handleClearCategory}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#4A69E2]/15 text-[#4A69E2] text-xs font-rubik font-bold cursor-pointer"
+            >
+              <span>Category: {activeCategory}</span>
+              <X size={12} />
+            </button>
+          )}
         </div>
 
         <button

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useAdminHeader } from "../../context/AdminHeaderContext";
 import { CheckCircle2, RotateCcw, Save } from "lucide-react";
 import { useSiteConfig, type SiteSettings } from "../../context/SiteConfigContext";
 import { useAdminApi } from "../../hooks/useAdminApi";
@@ -49,45 +50,14 @@ export default function AdminSettings() {
   const inputClass =
     "w-full px-4 py-2.5 border border-neutral-300 rounded-xl text-sm font-open-sans text-[#232321] bg-white focus:outline-none focus:border-black";
 
-  const tabs: { id: SettingsTab; label: string }[] = [
-    { id: "hero",       label: "Home Hero" },
-    { id: "about",      label: "About & Values" },
-    { id: "services",   label: "Services" },
-    { id: "size-guide", label: "Size Guide" },
-    { id: "contact",    label: "Contact" },
-  ];
+  const { setTabHandler } = useAdminHeader();
+
+  useEffect(() => {
+    setTabHandler(activeTab, (tabId) => setActiveTab(tabId as typeof activeTab));
+  }, [activeTab, setTabHandler]);
 
   return (
     <div className="flex flex-col gap-6 max-w-7xl mx-auto">
-      {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-black font-rubik text-[#232321]">
-            Site Settings
-          </h1>
-          <p className="text-xs font-open-sans text-neutral-600 mt-0.5">
-            Home &gt; Settings — Live storefront content editor
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2 bg-white p-1.5 rounded-2xl border border-neutral-200/80 shadow-xs">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`px-4 py-2 rounded-xl font-rubik font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer ${
-                activeTab === tab.id
-                  ? "bg-[#4A69E2] text-white"
-                  : "text-[#232321] hover:bg-neutral-100"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
       {savedNotice && (
         <div className="px-4 py-3 rounded-2xl bg-green-50 border border-green-200 text-green-700 text-sm font-medium flex items-center gap-2">
           <CheckCircle2 size={18} />

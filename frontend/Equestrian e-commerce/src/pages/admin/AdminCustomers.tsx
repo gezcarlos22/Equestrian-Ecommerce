@@ -109,17 +109,8 @@ export default function AdminCustomers() {
 
   return (
     <div className="flex flex-col gap-6 max-w-7xl mx-auto">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-black font-rubik text-[#232321]">
-            Customers
-          </h1>
-          <p className="text-xs font-open-sans text-neutral-600 mt-0.5">
-            Home &gt; Customers
-          </p>
-        </div>
-
+      {/* Action Bar */}
+      <div className="flex items-center justify-end">
         <div className="relative w-full sm:w-72">
           <Search
             size={16}

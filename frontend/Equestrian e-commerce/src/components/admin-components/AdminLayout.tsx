@@ -24,6 +24,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router-do
 import { useAuth } from "../../context/AuthContext";
 import { useProducts } from "../../context/ProductsContext";
 import { useOrders } from "../../context/OrdersContext";
+import { AdminHeaderProvider, useAdminHeader } from "../../context/AdminHeaderContext";
 import type { Product } from "../../data/products";
 
 const ADMIN_CATEGORIES: Product["category"][] = [
@@ -34,6 +35,15 @@ const ADMIN_CATEGORIES: Product["category"][] = [
 ];
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
+  return (
+    <AdminHeaderProvider>
+      <AdminLayoutInner>{children}</AdminLayoutInner>
+    </AdminHeaderProvider>
+  );
+}
+
+function AdminLayoutInner({ children }: { children: ReactNode }) {
+  const { config, activeTab, onTabChange } = useAdminHeader();
   const { user, changePassword, logout } = useAuth();
   const { products } = useProducts();
   const { orders, markAllNotificationsRead } = useOrders();
@@ -217,7 +227,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen w-full bg-background flex font-sans">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 border-r border-neutral-200 sticky top-0 h-screen">
+      <aside className="hidden lg:block w-64 shrink-0 border-r border-neutral-200 sticky top-0">
         {sidebarContent}
       </aside>
 
@@ -237,15 +247,51 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       {/* Main Content Shell */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Topbar */}
-        <header className="h-20 bg-white border-b border-neutral-200 px-4 sm:px-8 flex items-center justify-between lg:justify-end gap-3 sticky top-0 z-30">
-          <button
-            type="button"
-            onClick={() => setIsMobileSidebarOpen(true)}
-            className="lg:hidden p-2 rounded-xl hover:bg-neutral-100 text-[#232321]"
-            aria-label="Open menu"
-          >
-            <Menu size={22} />
-          </button>
+        <header className="bg-white border-b border-neutral-200 px-4 sm:px-8 sticky top-0 z-30">
+          <div className="min-h-20 py-2 flex items-center justify-between gap-3">
+            {/* Left: Mobile menu + Dynamic Title & Breadcrumb */}
+            <div className="flex items-center gap-3 min-w-0">
+              <button
+                type="button"
+                onClick={() => setIsMobileSidebarOpen(true)}
+                className="lg:hidden p-2 rounded-xl hover:bg-neutral-100 text-[#232321] shrink-0"
+                aria-label="Open menu"
+              >
+                <Menu size={22} />
+              </button>
+
+              <div className="min-w-0">
+                <h1 className="font-rubik font-extrabold text-base sm:text-xl uppercase tracking-tight text-[#232321] truncate">
+                  {config.title}
+                </h1>
+                <p className="text-[11px] sm:text-xs font-open-sans text-neutral-500 truncate">
+                  {config.breadcrumb}
+                </p>
+              </div>
+            </div>
+
+            {/* Center: Subsection Tabs (desktop xl+) */}
+            {config.tabs && config.tabs.length > 0 && (
+              <div className="hidden xl:flex items-center gap-1 bg-[#F5F5F3] p-1 rounded-xl shrink-0">
+                {config.tabs.map((tab) => {
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => onTabChange?.(tab.id)}
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-rubik font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
+                        isActive
+                          ? "bg-[#232321] text-white shadow-sm"
+                          : "text-neutral-600 hover:text-[#232321]"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
           <div className="flex items-center gap-3 relative">
             {/* Search Toggle / Popover */}
@@ -497,6 +543,32 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
               )}
             </div>
           </div>
+          </div>
+
+          {/* Mobile / Tablet Subsection Tabs */}
+          {config.tabs && config.tabs.length > 0 && (
+            <div className="xl:hidden pb-2.5 pt-0.5 overflow-x-auto">
+              <div className="inline-flex items-center gap-1 bg-[#F5F5F3] p-1 rounded-xl min-w-max">
+                {config.tabs.map((tab) => {
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => onTabChange?.(tab.id)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-rubik font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
+                        isActive
+                          ? "bg-[#232321] text-white shadow-sm"
+                          : "text-neutral-600 hover:text-[#232321]"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </header>
 
         {/* Page Body */}

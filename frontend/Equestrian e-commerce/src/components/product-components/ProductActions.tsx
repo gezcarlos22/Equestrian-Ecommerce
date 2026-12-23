@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Check, Heart } from "lucide-react";
 import { useCart } from "../../context/CartContext";
+import { useFavorites } from "../../context/FavoritesContext";
 
 interface ProductActionsProps {
   productId: string;
@@ -21,7 +22,8 @@ const ProductActions = ({
   quantity,
   onQuantityChange,
 }: ProductActionsProps) => {
-  const { addToCart, getCartQuantity, isFavorite, toggleFavorite } = useCart();
+  const { addToCart, getCartQuantity } = useCart();
+  const { isFavorite, toggleFavorite } = useFavorites();
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; text: string } | null>(
     null
   );

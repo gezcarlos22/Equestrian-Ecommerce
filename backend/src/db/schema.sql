@@ -226,3 +226,17 @@ CREATE INDEX IF NOT EXISTS idx_orders_status        ON orders(status);
 CREATE INDEX IF NOT EXISTS idx_order_items_order    ON order_items(order_id);
 CREATE INDEX IF NOT EXISTS idx_reviews_product      ON reviews(product_id);
 CREATE INDEX IF NOT EXISTS idx_reviews_status       ON reviews(status);
+
+
+-- ============================================================
+-- FAVORITOS (Wishlist / Likes)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS favoritos (
+  id          UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
+  usuario_id  UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  producto_id UUID        NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (usuario_id, producto_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_favoritos_usuario ON favoritos(usuario_id);

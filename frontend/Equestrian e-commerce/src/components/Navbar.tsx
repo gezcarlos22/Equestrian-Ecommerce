@@ -3,6 +3,7 @@ import { Search, Heart, User, ShoppingBag, ChevronDown, Menu, X, LogIn, Shield }
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
+import { useFavorites } from "../context/FavoritesContext";
 
 interface HeaderProps {
   logoUrl?: string;
@@ -22,7 +23,8 @@ const Header = ({
   onFavoriteClick,
   onProfileClick,
 }: HeaderProps) => {
-  const { totalItems, favorites } = useCart();
+  const { totalItems } = useCart();
+  const { favorites } = useFavorites();
   const { user, isAuthenticated, isAdmin } = useAuth();
   const resolvedCartCount = cartItemCount ?? totalItems;
   const resolvedFavoriteCount = favoriteCount ?? favorites.length;
@@ -75,10 +77,10 @@ const Header = ({
       }
     `}
     >
-      <div className="max-w-7xl mx-auto my-2 px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-3 items-center h-20">
+      <div className="max-w-7xl mx-auto my-2 px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between md:grid md:grid-cols-3 h-16 sm:h-20">
           {/* Columna izquierda - Navegación y menú móvil */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="md:hidden p-2 hover:bg-gray-100 rounded-xl transition-colors"
@@ -91,7 +93,7 @@ const Header = ({
               <img
                 src={logoUrl}
                 alt="Logo"
-                className="h-16 w-auto object-contain ml-2"
+                className="h-12 sm:h-16 w-auto object-contain ml-1 sm:ml-2"
               />
             </Link>
 
@@ -192,7 +194,10 @@ const Header = ({
 
             {/* Favoritos */}
             <button
-              onClick={onFavoriteClick}
+              onClick={() => {
+                if (onFavoriteClick) onFavoriteClick();
+                else navigate("/favoritos");
+              }}
               className="relative p-2 hover:bg-gray-100 rounded-xl transition-colors group cursor-pointer"
               aria-label="Favorites"
             >
@@ -330,16 +335,40 @@ const Header = ({
               >
                 About Us
               </Link>
-              <div className="pt-2 border-t border-gray-100">
+              <Link
+                to="/favoritos"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center justify-between text-md font-extrabold font-rubik text-black uppercase tracking-wide py-2"
+              >
+                <span>Favorites</span>
+                {resolvedFavoriteCount > 0 && (
+                  <span className="bg-red-500 text-white text-xs font-bold rounded-full px-2 py-0.5">
+                    {resolvedFavoriteCount}
+                  </span>
+                )}
+              </Link>
+              <div className="pt-2 border-t border-gray-100 flex flex-col gap-2">
                 {isAuthenticated ? (
-                  <Link
-                    to="/perfil"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#4A69E2] hover:bg-[#3b59d4] text-white rounded-xl text-xs font-rubik font-bold uppercase tracking-wider transition-colors"
-                  >
-                    <User size={16} />
-                    <span>My Profile</span>
-                  </Link>
+                  <>
+                    {isAdmin && (
+                      <Link
+                        to="/admin"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#232321] hover:bg-[#4A69E2] text-white rounded-xl text-xs font-rubik font-bold uppercase tracking-wider transition-colors"
+                      >
+                        <Shield size={16} />
+                        <span>Admin Panel</span>
+                      </Link>
+                    )}
+                    <Link
+                      to="/perfil"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#4A69E2] hover:bg-[#3b59d4] text-white rounded-xl text-xs font-rubik font-bold uppercase tracking-wider transition-colors"
+                    >
+                      <User size={16} />
+                      <span>My Profile</span>
+                    </Link>
+                  </>
                 ) : (
                   <Link
                     to="/login"

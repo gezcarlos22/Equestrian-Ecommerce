@@ -42,17 +42,8 @@ export default function AdminOrders() {
 
   return (
     <div className="flex flex-col gap-6 max-w-7xl mx-auto">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-black font-rubik text-[#232321]">
-            Orders List
-          </h1>
-          <p className="text-xs font-open-sans text-neutral-600 mt-0.5">
-            Home &gt; Order List
-          </p>
-        </div>
-
+      {/* Action Bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-end gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-xl border border-neutral-200 text-xs font-open-sans font-medium text-[#232321]">
             <Calendar size={15} className="text-neutral-600" />
